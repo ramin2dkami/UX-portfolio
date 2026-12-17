@@ -468,18 +468,24 @@ main > section {
   padding-top: 88px;
 }
 .studio-panel {
+  --studio-inset: clamp(24px, 3vw, 48px);
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-areas:
+    "heading art"
+    "copy art";
+  grid-template-rows: auto 1fr;
   background: var(--color-grey-95);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
 .studio-copy {
-  --studio-inset: clamp(24px, 3vw, 48px);
+  grid-area: copy;
   display: flex;
   flex-direction: column;
 }
 .studio-heading {
+  grid-area: heading;
   background: #ffcf35;
   padding: clamp(24px, 3vw, 42px) var(--studio-inset);
 }
@@ -516,7 +522,7 @@ main > section {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.studio-art { position: relative; overflow: hidden; }
+.studio-art { grid-area: art; position: relative; overflow: hidden; }
 .studio-poster {
   display: block;
   width: 100%;
@@ -601,7 +607,14 @@ main > section {
   18% { opacity: .95; }
 }
 @media (max-width: 780px) {
-  .studio-panel { grid-template-columns: 1fr; }
+  .studio-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "heading"
+      "art"
+      "copy";
+  }
   .studio-poster { height: auto; }
 }
 @media (max-width: 640px) {
