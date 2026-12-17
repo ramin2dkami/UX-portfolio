@@ -1117,9 +1117,6 @@ main > section {
 .case-study-lg h3 {
   max-width: none;
 }
-@media (min-width: 861px) {
-  .case-study-lg h3 { white-space: nowrap; }
-}
 .case-study p {
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -1386,10 +1383,7 @@ main > section {
   .hero-visual { width: min(92%, 410px); }
   .card-stat { right: 0; }
   .work-grid { grid-template-columns: 1fr; }
-  .case-study-lg { grid-column: auto; display: flex; flex-direction: column; gap: 12px; }
-  .case-study-diagram { display: flex; flex-direction: column; gap: 12px; }
-  .case-study-content { display: contents; }
-  .link-arrow { order: 1; align-self: flex-start; }
+  .case-study-lg, .case-study-diagram { gap: 24px; }
   .case-label-row { flex-direction: column; align-items: flex-start; gap: 8px; align-self: flex-start; }
   .case-label-row, .tag-row { flex-wrap: nowrap; }
   .tag-row { flex-direction: column; align-items: flex-start; flex-basis: auto; }
@@ -1407,6 +1401,11 @@ main > section {
 
   .work, .resume, .contact { padding-left: 16px; padding-right: 16px; }
   .case-study, .timeline-card { padding: 28px; }
+  .case-study-lg, .case-study-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 20px;
+  }
   .contact-inner { padding: 28px; border-radius: 24px; }
   .contact-email { font-size: clamp(1.125rem, 6.3vw, 1.75rem); }
   .footer-inner { padding: 0; flex-direction: column; align-items: flex-start; }
