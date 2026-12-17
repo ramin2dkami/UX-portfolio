@@ -1404,8 +1404,10 @@ main > section {
   .case-study-lg, .case-study-diagram {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
-    gap: 20px;
+    gap: 12px;
   }
+  .work-grid .case-study-content { display: contents; }
+  .work-grid .case-study .link-arrow { order: 1; }
   .contact-inner { padding: 28px; border-radius: 24px; }
   .contact-email { font-size: clamp(1.125rem, 6.3vw, 1.75rem); }
   .footer-inner { padding: 0; flex-direction: column; align-items: flex-start; }
